@@ -436,15 +436,15 @@ addEventListener("keydown", (e) => {
     .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
     .then((data) => {
       const kb = data.keybr || {}, mt = data.monkeytype || {}, rm = data.rootme;
-      const pb = mt.pb || {}, mode = ["60", "30", "15"].find((m) => pb[m]);
-      wpm = mode ? pb[mode].wpm : kb.wpm_avg || 60;
+      const pb = mt.pb || {};
+      wpm = kb.wpm_avg || 60;   // the demo types at my keybr average
       const best = Math.max(kb.wpm_best || 0, ...Object.values(pb).map((v) => v.wpm));
       set('[data-ty="avg"]', Math.round(kb.wpm_avg || 0));
       set('[data-ty="best"]', Math.round(best));
       set('[data-ty="time"]', hours((kb.minutes || 0) + (mt.minutes || 0)));
       set('[data-ty="speed"]', `${Math.round(wpm)} wpm`);
       set('[data-ty="speed2"]', `${Math.round(wpm)} WPM`);
-      set('[data-ty="source"]', mode ? `Monkeytype ${mode} s record` : "keybr average");
+      set('[data-ty="source"]', "keybr average");
       const days = drawLog(data);
       const s = streak(days);
       set('[data-ty="streak"]', s ? `${s} day${s > 1 ? "s" : ""}` : "starts again today");
