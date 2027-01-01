@@ -2,7 +2,7 @@
 
 # 🌌 rotten_portfolio
 
-**A neon cyan / magenta portfolio, set against a nebula.**
+**A turquoise and mauve portfolio, set against a nebula.**
 
 *Plain HTML · CSS · JS · no framework, no build step · GitHub Pages*
 
@@ -20,17 +20,17 @@
 
 | | Component | Details |
 |---|---|---|
-| 🖥️ | **Serpantinum-style top bar** | Sections are workspaces `1 … 5`: click them or press the number keys; the active one lights up magenta. Live clock in the center, like the real bar |
-| 🔐 | **Greeter-style hero** | The name is drawn like the `nebula` SDDM clock: cyan line, magenta line, neon glow, a flicker now and then |
-| 🐱 | **kitty + fastfetch card** | Arch logo in magenta, colored keys, palette dots and a starship prompt that types real commands |
-| 🌈 | **Animated borders** | The Hyprland border: cyan → magenta gradient rotating at a constant speed, fading in when a card gets focus or the mouse |
+| 🖥️ | **Serpantinum-style top bar** | Three floating pills, like the v2 desktop. Sections are workspaces drawn as dots, the active one stretched: click them or press `1 … 5`. Live clock in the center |
+| 🕐 | **Clock-style hero** | The name is drawn like the big desktop clock: turquoise line, mauve line, soft glow |
+| 🐱 | **kitty + fastfetch card** | Arch logo in mauve, colored keys, palette dots and a starship prompt that types real commands |
+| 🌈 | **Animated borders** | The Hyprland border: turquoise → mauve gradient rotating at a constant speed, fading in when a card gets focus or the mouse |
 | ⌨️ | **`SUPER + K` menu** | Press `K` anywhere: a fuzzel-like menu to jump to a section, a project or a link (`↑ ↓`, `Enter`, `Esc`) |
 | 🗂️ | **Project windows** | Each project is a window with a screenshot gallery (tabs + lightbox), features, stats and tags |
 | 📈 | **Live training** | Root-Me and typing stats (keybr + Monkeytype) read from `training.json` in the [profile repository](https://github.com/rotten-guy/rotten-guy), redrawn every hour: a Lily58 that loops over three phrases (`i use arch btw`, `sudo pacman -Syu`, `ping -c 1 8.8.8.8`) at my real speed (or whatever the visitor types), and a typing calendar with the minutes of each day on hover / click |
 | 🧩 | **Keycap skills** | Skills are drawn like the shortcut cheatsheet keys; typing a letter presses the matching keycaps |
-| 🌌 | **Starfield** | Twinkling stars on a canvas, with a few cyan and magenta ones, over slowly drifting nebula clouds |
+| 🌌 | **Nebula** | The wallpaper of the desktop (`assets/img/nebula.webp`), with twinkling stars on a canvas and slowly drifting clouds |
 | 📜 | **`git log` history** | Timeline with real commit hashes from the projects |
-| 📱 | **Responsive** | Works from 320 px wide. When the device asks for less motion (`prefers-reduced-motion`), a calm mode stops the flicker, the drifting nebula and the fly-ins but keeps the typing; `SUPER + K` → *animations* switches modes (remembered in the browser) |
+| 📱 | **Responsive** | Works from 320 px wide. When the device asks for less motion (`prefers-reduced-motion`), a calm mode stops the drifting nebula and the fly-ins but keeps the typing; `SUPER + K` → *animations* switches modes (remembered in the browser) |
 | 🚫 | **404 page** | `hyprctl dispatch workspace 404` |
 
 ---
@@ -39,7 +39,7 @@
 
 | Project | Kind | Stack |
 |---|---|---|
-| [**rotten_dotfiles**](https://github.com/rotten-guy/dotfiles) | Personal | Arch Linux, Hyprland (Lua), Bash, Python, QML, systemd, PAM, PipeWire |
+| [**rotten_dotfiles**](https://github.com/rotten-guy/ROTTEN_DOTFILES) | Personal | Arch Linux, Hyprland (Lua), Bash, Python, QML, systemd, PAM, PipeWire |
 | [**rotten Lily58**](https://github.com/rotten-guy/rotten_lily58_keymap_config) | Personal | C, Zephyr RTOS, ZMK, Devicetree, Python, GitHub Actions |
 | Write-ups | Personal | ZMK dongle, IKEv2 VPN, tablet as a monitor, Arch notes (in the dotfiles `docs/`) |
 | Training | Live | [Root-Me](https://www.root-me.org/rotten-guy?lang=en) (security challenges) · typing on [keybr](https://www.keybr.com/profile/752ae7r) and [Monkeytype](https://monkeytype.com/profile/rotten_guy) |
@@ -54,18 +54,18 @@ The site's logo is **`>_`** (favicon, nav bar, 404); the personal logo **rotten 
 
 ## 🎨 Palette
 
-Same colors as the rice (see `assets/cheatsheet.html` in the dotfiles):
+Same colors as the v2 desktop (see the palette in the dotfiles README):
 
 | Token | Value | Used for |
 |---|---|---|
-| `--bg` | `#070914` | Background |
-| `--cyan` | `#00f0ff` | Primary accent, links, keycaps |
-| `--magenta` | `#e600ff` | Secondary accent, active workspace, link tables |
-| `--text` | `#d6def5` | Body text |
-| `--dim` | `#7d86a8` | Secondary text |
-| `--card` | `rgba(18, 22, 46, .72)` | Translucent windows (blurred, like Hyprland) |
+| `--bg` | `#0b0c16` | Background |
+| `--cyan` | `#1fe8f5` | Primary accent, links, keycaps |
+| `--magenta` | `#b673ff` | Secondary accent (mauve), other workspaces |
+| `--text` | `#c4f7fb` | Body text (no pure white) |
+| `--dim` | `#8fb4d8` | Secondary text |
+| `--card` | `rgba(18, 19, 34, .66)` | Translucent windows (blurred, like Hyprland) |
 
-Fonts: **JetBrains Mono** (everything) and **Outfit** (neon titles, close to the greeter font), from Google Fonts.
+Fonts: **Outfit** (interface, same as the desktop) and **JetBrains Mono** (terminals, keys), from Google Fonts.
 
 ---
 
@@ -133,6 +133,6 @@ The zone's `*` wildcard points to a private homelab (Tailscale IP), not to GitHu
 
 ## 🙏 Credits
 
-- Screenshots and keymap pictures from [rotten_dotfiles](https://github.com/rotten-guy/dotfiles).
+- Screenshots and keymap pictures from [rotten_dotfiles](https://github.com/rotten-guy/ROTTEN_DOTFILES).
 - Fonts: [JetBrains Mono](https://www.jetbrains.com/lp/mono/) and [Outfit](https://fonts.google.com/specimen/Outfit) (SIL Open Font License).
 - Built with the help of **[Claude](https://claude.ai)** (Anthropic), like the rice it shows off.
