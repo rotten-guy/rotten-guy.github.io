@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>rotten_guy · Joshua Gillet</title>
-<meta name="description" content="Portfolio of Joshua Gillet (rotten_guy): networks &amp; telecoms student, Arch Linux ricer and keyboard tinkerer. Neon cyan / magenta, set against a nebula.">
-<meta name="theme-color" content="#070914">
+<meta name="description" content="Portfolio of Joshua Gillet (rotten_guy): networks &amp; telecoms student, Arch Linux ricer and keyboard tinkerer. Turquoise and mauve, set against a nebula.">
+<meta name="theme-color" content="#0b0c16">
 <meta property="og:title" content="rotten_guy · Joshua Gillet">
 <meta property="og:description" content="Networks &amp; telecoms student, Arch Linux ricer, keyboard tinkerer.">
 <meta property="og:type" content="website">
@@ -17,7 +17,7 @@
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,600;0,800;1,400&family=Outfit:wght@600;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,600;0,800;1,400&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
 <script>
   // "calm" = the device asks for less motion, unless the visitor chose otherwise in the SUPER + K menu
   (function () {
@@ -26,7 +26,7 @@
     document.documentElement.dataset.motion = m || (matchMedia("(prefers-reduced-motion: reduce)").matches ? "calm" : "full");
   })();
 </script>
-<link rel="stylesheet" href="style.css?v=202611050926">
+<link rel="stylesheet" href="style.css?v=202701012">
 </head>
 <body>
 <canvas id="stars" aria-hidden="true"></canvas>
@@ -60,10 +60,10 @@
 <!-- ───────────── 1 · home ───────────── -->
 <section id="home" class="hero" data-ws="1">
   <div class="hero-left">
-    <p class="kicker reveal">QUICK SETTINGS · <span>whoami</span></p>
+    <p class="kicker reveal">quick settings · <span>whoami</span></p>
     <h1 class="neon reveal">
-      <span class="neon-cyan">JOSHUA</span>
-      <span class="neon-magenta">GILLET</span>
+      <span class="neon-cyan">Joshua</span>
+      <span class="neon-magenta">Gillet</span>
     </h1>
     <p class="date-pill reveal">rotten_guy</p>
     <p class="lead reveal">
@@ -72,8 +72,8 @@
       Linux desktops, wireless keyboards and the networks they run on. Next target: security challenges.
     </p>
     <div class="cta reveal">
-      <a class="btn btn-cyan" href="#projects">VIEW PROJECTS <span aria-hidden="true">→</span></a>
-      <a class="btn btn-ghost" href="#contact">GET IN TOUCH</a>
+      <a class="btn btn-cyan" href="#projects">View projects <span aria-hidden="true">→</span></a>
+      <a class="btn btn-ghost" href="#contact">Get in touch</a>
     </div>
   </div>
 
@@ -119,7 +119,7 @@
 <section id="projects" data-ws="2">
   <div class="section-head reveal">
     <p class="path">~/projects</p>
-    <h2 class="grad">PROJECTS</h2>
+    <h2 class="grad">Projects</h2>
   </div>
 
   <!-- dotfiles -->
@@ -128,33 +128,36 @@
     <div class="project-body">
       <div class="gallery" data-gallery>
         <div class="gallery-tabs" role="tablist">
-          <button class="active" type="button" data-src="assets/img/terminal.webp" data-alt="kitty terminal with fastfetch under the top bar">terminal</button>
+          <button class="active" type="button" data-src="assets/img/desktop.webp" data-alt="Desktop with the clock, music, weather, to-do and usage widgets over the nebula wallpaper">desktop</button>
+          <button type="button" data-src="assets/img/terminal.webp" data-alt="kitty terminal with fastfetch and the turquoise / mauve prompt">terminal</button>
           <button type="button" data-src="assets/img/greeter.webp" data-alt="nebula SDDM greeter with a neon clock">greeter</button>
           <button type="button" data-src="assets/img/dolphin.webp" data-alt="Dolphin file manager with the Nebula Kvantum theme">dolphin</button>
           <button type="button" data-src="assets/img/cheatsheet.webp" data-alt="Generated cheatsheet of every keyboard shortcut">shortcuts</button>
         </div>
-        <button class="shot" type="button" data-zoom><img src="assets/img/terminal.webp" alt="kitty terminal with fastfetch under the top bar" loading="lazy" width="1600" height="900"></button>
+        <button class="shot" type="button" data-zoom><img src="assets/img/desktop.webp" alt="Desktop with the clock, music, weather, to-do and usage widgets over the nebula wallpaper" loading="lazy" width="1600" height="900"></button>
       </div>
       <div class="project-text">
         <h3>🌌 rotten_dotfiles</h3>
-        <p class="sub">A neon cyan / magenta Hyprland rice, set against a nebula.</p>
+        <p class="sub">A calm, animated Hyprland desktop in turquoise and mauve.</p>
         <p>My daily-driver Arch Linux desktop, versioned and reproducible on two machines (a ThinkPad P53 with an NVIDIA GPU and an AMD desktop). It started as a backup script and grew into a full theme, with its own login screen, scripts and documentation.</p>
         <ul class="feat">
           <li><b>Fingerprint login</b> on the SDDM greeter and the lock screen, with a pulsing ring animation (PAM + <code>fprintd</code>)</li>
-          <li><b>Animated window borders</b>: cyan → magenta gradient, constant-speed rotation (the one around this card)</li>
+          <li><b>Desktop widgets</b>: my own QML plugin with clock, music, weather, to-do, usage rings and an audio visualizer that glide along with the workspaces</li>
+          <li><b>Animated wallpaper</b>: a seamless nebula loop rendered by a small C program</li>
+          <li><b>Animated window borders</b>: turquoise → mauve gradient, constant-speed rotation (the one around this card)</li>
           <li><b>Backup &amp; restore tooling</b>: <code>save-all.sh</code> syncs both machines, <code>check-rice.sh</code> repairs what updates reset</li>
           <li><b>NVIDIA sleep fix</b>: systemd units pause Hyprland during suspend so the driver wakes up cleanly</li>
           <li><b>PipeWire audio chain</b> replacing Voicemeeter: RNNoise, high-pass and EQ on the microphone</li>
           <li><b>Generated cheatsheet</b>: every shortcut rendered from the Lua config by a Python script</li>
         </ul>
         <div class="stats">
-          <div><b data-count="146">146</b><span>commits</span></div>
-          <div><b data-count="49">49</b><span>pull requests</span></div>
-          <div><b data-count="11">11</b><span>scripts</span></div>
+          <div><b data-count="163">163</b><span>commits</span></div>
+          <div><b data-count="56">56</b><span>pull requests</span></div>
+          <div><b data-count="12">12</b><span>scripts</span></div>
           <div><b data-count="2">2</b><span>machines</span></div>
         </div>
         <div class="tags"><span>Arch Linux</span><span>Hyprland · Lua</span><span>Bash</span><span>Python</span><span>QML</span><span>systemd</span><span>PAM</span><span>PipeWire</span></div>
-        <a class="btn btn-cyan" href="https://github.com/rotten-guy/dotfiles" target="_blank" rel="noopener">OPEN REPOSITORY <span aria-hidden="true">→</span></a>
+        <a class="btn btn-cyan" href="https://github.com/rotten-guy/ROTTEN_DOTFILES" target="_blank" rel="noopener">Open repository <span aria-hidden="true">→</span></a>
       </div>
     </div>
   </article>
@@ -188,7 +191,7 @@
           <li><b>4 Bluetooth profiles</b> (desktop, laptop, work, phone), firmware built by GitHub Actions</li>
         </ul>
         <div class="tags"><span>C</span><span>Zephyr RTOS</span><span>ZMK</span><span>Devicetree</span><span>Python</span><span>GitHub Actions</span><span>Bluetooth LE</span></div>
-        <a class="btn btn-magenta" href="https://github.com/rotten-guy/rotten_lily58_keymap_config" target="_blank" rel="noopener">OPEN REPOSITORY <span aria-hidden="true">→</span></a>
+        <a class="btn btn-magenta" href="https://github.com/rotten-guy/rotten_lily58_keymap_config" target="_blank" rel="noopener">Open repository <span aria-hidden="true">→</span></a>
       </div>
     </div>
   </article>
@@ -197,16 +200,16 @@
   <div class="guides reveal">
     <p class="path">~/dotfiles/docs · write-ups</p>
     <div class="guide-grid">
-      <a class="guide win" href="https://github.com/rotten-guy/dotfiles/blob/main/docs/zmk-dongle.md" target="_blank" rel="noopener">
+      <a class="guide win" href="https://github.com/rotten-guy/ROTTEN_DOTFILES/blob/main/docs/zmk-dongle.md" target="_blank" rel="noopener">
         <span class="g-ico">🔌</span><b>Solder-free ZMK dongle</b><span>Illustrated guide: turn a spare nice!nano into a USB dongle for the Lily58.</span>
       </a>
-      <a class="guide win" href="https://github.com/rotten-guy/dotfiles/blob/main/docs/vpn-ikev2-eap.md" target="_blank" rel="noopener">
+      <a class="guide win" href="https://github.com/rotten-guy/ROTTEN_DOTFILES/blob/main/docs/vpn-ikev2-eap.md" target="_blank" rel="noopener">
         <span class="g-ico">🛡️</span><b>IKEv2 + EAP VPN on Arch</b><span>University / company VPN with strongSwan and <code>nmcli</code>, plus troubleshooting.</span>
       </a>
-      <a class="guide win" href="https://github.com/rotten-guy/dotfiles/blob/main/docs/tablet-screen.md" target="_blank" rel="noopener">
+      <a class="guide win" href="https://github.com/rotten-guy/ROTTEN_DOTFILES/blob/main/docs/tablet-screen.md" target="_blank" rel="noopener">
         <span class="g-ico">📱</span><b>Tablet as a third monitor</b><span>Android tablet over Sunshine + Moonlight, started and stopped from the tablet.</span>
       </a>
-      <a class="guide win" href="https://github.com/rotten-guy/dotfiles/blob/main/docs/arch-notes.md" target="_blank" rel="noopener">
+      <a class="guide win" href="https://github.com/rotten-guy/ROTTEN_DOTFILES/blob/main/docs/arch-notes.md" target="_blank" rel="noopener">
         <span class="g-ico">📒</span><b>Arch notes</b><span>rsync backups, NTFS drives, kernel updates, fingerprint, Bluetooth pairing, WSL.</span>
       </a>
     </div>
@@ -217,8 +220,8 @@
 <section id="skills" data-ws="3">
   <div class="section-head reveal">
     <p class="path">~/.config/skills</p>
-    <h2 class="grad">SKILLS</h2>
-    <p class="hint">Magenta keys = the ones I use every day.</p>
+    <h2 class="grad">Skills</h2>
+    <p class="hint">Mauve keys = the ones I use every day.</p>
   </div>
   <!-- training: filled from training.json (profile repo, redrawn every hour) -->
   <div class="training" id="training">
@@ -296,10 +299,11 @@
 <section id="history" data-ws="4">
   <div class="section-head reveal">
     <p class="path">git log --graph --oneline</p>
-    <h2 class="grad">HISTORY</h2>
+    <h2 class="grad">History</h2>
   </div>
   <ol class="log">
     <li class="reveal next"><span class="hash">HEAD →</span><time>next</time><b>wip(training):</b> Root-Me challenges and 10 minutes of typing, every day</li>
+    <li class="reveal"><span class="hash">5c06fc0</span><time>2027-01</time><b>feat(dotfiles):</b> v2, a new desktop with its own widgets, animated wallpaper and one-command reinstall</li>
     <li class="reveal"><span class="hash">808efa0</span><time>2026-10</time><b>feat(lily58):</b> custom nice!view screens, bongo cat with glasses, thug-glasses easter egg</li>
     <li class="reveal"><span class="hash">0a72831</span><time>2026-10</time><b>feat(dotfiles):</b> per-host configs for a second machine (AMD desktop)</li>
     <li class="reveal"><span class="hash">486925a</span><time>2026-09</time><b>init(dotfiles):</b> a backup script that turned into the Nebula rice</li>
@@ -311,13 +315,13 @@
 <!-- ───────────── 5 · contact ───────────── -->
 <section id="contact" data-ws="5">
   <div class="lock win win-focus reveal">
-    <div class="lock-head"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M6 11h12v10H6zM8 11V7a4 4 0 0 1 8 0v4"/></svg><b>CONTACT</b><span>· now</span></div>
+    <div class="lock-head"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M6 11h12v10H6zM8 11V7a4 4 0 0 1 8 0v4"/></svg><b>Contact</b><span>· now</span></div>
     <h2>Let's build something.</h2>
     <p>Internship, project, question about the rice or the keyboard: my inbox is the GitHub one.</p>
-    <div class="lock-field">CONNECTION REQUIRED</div>
+    <div class="lock-field">connection required</div>
     <div class="lock-actions">
-      <span class="user-pill"><img src="assets/img/avatar.svg" alt="" width="34" height="34">ROTTEN_GUY</span>
-      <a class="btn btn-cyan unlock" href="https://github.com/rotten-guy" target="_blank" rel="noopener">GITHUB <span aria-hidden="true">→</span></a>
+      <span class="user-pill"><img src="assets/img/avatar.svg" alt="" width="34" height="34">rotten_guy</span>
+      <a class="btn btn-cyan unlock" href="https://github.com/rotten-guy" target="_blank" rel="noopener">GitHub <span aria-hidden="true">→</span></a>
     </div>
     <div class="socials">
       <a href="https://github.com/rotten-guy" target="_blank" rel="noopener">github.com/rotten-guy</a>
@@ -344,6 +348,6 @@
 <!-- lightbox -->
 <div class="lightbox" id="lightbox" hidden><img alt=""><button type="button" aria-label="Close">✕</button></div>
 
-<script src="script.js?v=202611050926" defer></script>
+<script src="script.js?v=202701012" defer></script>
 </body>
 </html>

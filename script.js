@@ -23,7 +23,7 @@ const reducedMotion = document.documentElement.dataset.motion === "calm";
       r: Math.random() * 1.2 + 0.2,
       phase: Math.random() * Math.PI * 2,
       speed: Math.random() * 0.015 + 0.004,
-      tint: Math.random() < 0.12 ? (Math.random() < 0.5 ? "0,240,255" : "230,0,255") : "220,228,255",
+      tint: Math.random() < 0.12 ? (Math.random() < 0.5 ? "31,232,245" : "182,115,255") : "220,228,255",
     }));
   };
   const draw = (t = 0) => {
@@ -143,11 +143,11 @@ const menu = (() => {
     { label: "skills", hint: "workspace 3", go: "#skills" },
     { label: "history", hint: "workspace 4", go: "#history" },
     { label: "contact", hint: "workspace 5", go: "#contact" },
-    { label: "rotten_dotfiles", hint: "repo · Hyprland rice", url: "https://github.com/rotten-guy/dotfiles" },
+    { label: "rotten_dotfiles", hint: "repo · Hyprland rice", url: "https://github.com/rotten-guy/ROTTEN_DOTFILES" },
     { label: "rotten Lily58", hint: "repo · ZMK firmware", url: "https://github.com/rotten-guy/rotten_lily58_keymap_config" },
-    { label: "ZMK dongle guide", hint: "write-up", url: "https://github.com/rotten-guy/dotfiles/blob/main/docs/zmk-dongle.md" },
-    { label: "IKEv2 VPN on Arch", hint: "write-up", url: "https://github.com/rotten-guy/dotfiles/blob/main/docs/vpn-ikev2-eap.md" },
-    { label: "Tablet as a monitor", hint: "write-up", url: "https://github.com/rotten-guy/dotfiles/blob/main/docs/tablet-screen.md" },
+    { label: "ZMK dongle guide", hint: "write-up", url: "https://github.com/rotten-guy/ROTTEN_DOTFILES/blob/main/docs/zmk-dongle.md" },
+    { label: "IKEv2 VPN on Arch", hint: "write-up", url: "https://github.com/rotten-guy/ROTTEN_DOTFILES/blob/main/docs/vpn-ikev2-eap.md" },
+    { label: "Tablet as a monitor", hint: "write-up", url: "https://github.com/rotten-guy/ROTTEN_DOTFILES/blob/main/docs/tablet-screen.md" },
     { label: "GitHub profile", hint: "link", url: "https://github.com/rotten-guy" },
     { label: "Root-Me", hint: "training · security", url: "https://www.root-me.org/rotten-guy?lang=en" },
     { label: "keybr", hint: "training · typing", url: "https://www.keybr.com/profile/752ae7r" },
