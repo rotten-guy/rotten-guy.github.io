@@ -151,7 +151,6 @@ const menu = (() => {
     { label: "GitHub profile", hint: "link", url: "https://github.com/rotten-guy" },
     { label: "Root-Me", hint: "training · security", url: "https://www.root-me.org/rotten-guy?lang=en" },
     { label: "keybr", hint: "training · typing", url: "https://www.keybr.com/profile/752ae7r" },
-    { label: "Monkeytype", hint: "training · typing", url: "https://monkeytype.com/profile/rotten_guy" },
     { label: "source of this site", hint: "repo", url: "https://github.com/rotten-guy/rotten-guy.github.io" },
     { label: reducedMotion ? "animations: turn them all on" : "animations: calm mode", hint: "setting", run: () => {
       try { localStorage.setItem("motion", reducedMotion ? "full" : "calm"); } catch (e) {}
@@ -358,21 +357,19 @@ addEventListener("keydown", (e) => {
   // typing log: one square per day, from the first lesson (at least 12 months)
   const drawLog = (data) => {
     const days = {};
-    Object.entries(data.keybr?.days || {}).forEach(([d, v]) => { days[d] = { min: v.minutes, lessons: v.lessons, tests: 0 }; });
-    Object.entries(data.monkeytype?.days || {}).forEach(([d, n]) => { days[d] = { ...(days[d] || { min: 0, lessons: 0 }), tests: n }; });
+    Object.entries(data.keybr?.days || {}).forEach(([d, v]) => { days[d] = { min: v.minutes, lessons: v.lessons }; });
     const today = todayParis();
     let start = new Date(today); start.setUTCDate(start.getUTCDate() - 364);
     const first = Object.keys(days).sort()[0];
     if (first && new Date(first) < start) start = new Date(first);
     start.setUTCDate(start.getUTCDate() - start.getUTCDay());
     const grid = $("#tlog-grid"), tip = $("#tlog-tip"), detail = $("#tlog-detail");
-    const level = (d) => { const t = d ? d.min + d.tests * 0.75 : 0; return t <= 0 ? 0 : t < 5 ? 1 : t < 12 ? 2 : t < 25 ? 3 : 4; };
+    const level = (d) => { const t = d ? d.min : 0; return t <= 0 ? 0 : t < 5 ? 1 : t < 12 ? 2 : t < 25 ? 3 : 4; };
     const describe = (date, d) => {
       const when = new Date(date).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
       if (!d) return `${when}: no typing, the keyboard was resting`;
       const parts = [];
       if (d.min) parts.push(`${hours(d.min)} on keybr (${d.lessons} lesson${d.lessons > 1 ? "s" : ""})`);
-      if (d.tests) parts.push(`${d.tests} Monkeytype test${d.tests > 1 ? "s" : ""}`);
       return `${when}: ${parts.join(" · ")}`;
     };
     grid.innerHTML = "";
@@ -397,7 +394,7 @@ addEventListener("keydown", (e) => {
       }
     }
     // default footer: the last session and how fresh the data is
-    const last = Object.keys(days).filter((d) => days[d].min || days[d].tests).sort().pop();
+    const last = Object.keys(days).filter((d) => days[d].min).sort().pop();
     detail.textContent = (last ? `Last session ${describe(last, days[last]).replace(/^/, "")}` : "No session yet")
       + ` · data updated ${data.updated || "?"}`;
     const showTip = (cell) => {
@@ -435,13 +432,11 @@ addEventListener("keydown", (e) => {
   fetch(DATA, { cache: "no-cache" })
     .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
     .then((data) => {
-      const kb = data.keybr || {}, mt = data.monkeytype || {}, rm = data.rootme;
-      const pb = mt.pb || {};
+      const kb = data.keybr || {}, rm = data.rootme;
       wpm = kb.wpm_avg || 60;   // the demo types at my keybr average
-      const best = Math.max(kb.wpm_best || 0, ...Object.values(pb).map((v) => v.wpm));
       set('[data-ty="avg"]', Math.round(kb.wpm_avg || 0));
-      set('[data-ty="best"]', Math.round(best));
-      set('[data-ty="time"]', hours((kb.minutes || 0) + (mt.minutes || 0)));
+      set('[data-ty="best"]', Math.round(kb.wpm_best || 0));
+      set('[data-ty="time"]', hours(kb.minutes || 0));
       set('[data-ty="speed"]', `${Math.round(wpm)} wpm`);
       set('[data-ty="speed2"]', `${Math.round(wpm)} WPM`);
       set('[data-ty="source"]', "keybr average");
